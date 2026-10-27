@@ -1,0 +1,70 @@
+section .data
+    message db "Exam Success!", 0x0A    ; Строка для вывода с переносом строки
+    len equ $ - message                 ; Длина строки
+
+section .bss
+    resb 0                              ; Неинициализированная секция
+
+section .text
+    global _start
+
+_start:
+    ; Вывод строки
+    mov rax, 1                          ; sys_write
+    mov rdi, 1                          ; stdout
+    mov rsi, message                   ; указатель на строку
+    mov rdx, len                       ; длина строки
+    syscall
+
+    ; Завершение программы
+    mov rax, 60                        ; sys_exit
+    xor rdi, rdi                        ; код возврата 0
+    syscall
+
+
+
+
+
+
+
+      
+
+section .data
+    buffer times 1 db 0                 ; Буфер для символа
+
+section .bss
+    resb 0
+
+section .text
+    global _start
+
+_start:
+    ; Задаем числа для сравнения
+    mov rax, 10                         ; первое число
+    mov rbx, 5                          ; второе число
+
+    ; Сравнение чисел
+    cmp rax, rbx
+    jg greater                          ; если rax > rbx
+    mov byte [buffer], 'N'             ; иначе 'N'
+    jmp output
+
+greater:
+    mov byte [buffer], 'Y'             ; если больше, то 'Y'
+
+output:
+    ; Вывод символа
+    mov rax, 1                          ; sys_write
+    mov rdi, 1                          ; stdout
+    mov rsi, buffer                    ; указатель на символ
+    mov rdx, 1                         ; длина = 1 байт
+    syscall
+
+    ; Завершение программы
+    mov rax, 60                        ; sys_exit
+    xor rdi, rdi                        ; код возврата 0
+    syscall
+
+
+
+
